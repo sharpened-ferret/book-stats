@@ -10,13 +10,13 @@ class Author(models.Model):
         return self.name
 
     name = models.TextField()
-    country = models.TextField(null=True)
+    country = models.TextField(blank=True, null=True)
     # Stores notes on location interpretation where required (e.g. where national borders have changed)
-    location_note = models.TextField(null=True)
+    location_note = models.TextField(blank=True, null=True)
 
     # Note: Consider moving to a DBMS with GIS support and using a point field
-    location_lat = models.DecimalField(max_digits=22, decimal_places=16, null=True)
-    location_lon = models.DecimalField(max_digits=22, decimal_places=16, null=True)
+    location_lat = models.DecimalField(max_digits=22, decimal_places=16, blank=True, null=True)
+    location_lon = models.DecimalField(max_digits=22, decimal_places=16, blank=True, null=True)
 
 class Book(models.Model):
     def __str__(self):
