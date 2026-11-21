@@ -5,11 +5,17 @@ class Genre(models.Model):
         return self.name
     name = models.TextField()
 
+class Gender(models.Model):
+    def __str__(self):
+        return self.gender
+    gender = models.TextField()
+
 class Author(models.Model):
     def __str__(self):
         return self.name
 
     name = models.TextField()
+    gender = models.ForeignKey(Gender, on_delete=models.DO_NOTHING, blank=True, null=True)
     country = models.TextField(blank=True, null=True)
     # Stores notes on location interpretation where required (e.g. where national borders have changed)
     location_note = models.TextField(blank=True, null=True)
