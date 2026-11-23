@@ -7,8 +7,8 @@ class Genre(models.Model):
 
 class Gender(models.Model):
     def __str__(self):
-        return self.gender
-    gender = models.TextField()
+        return self.label
+    label = models.TextField()
 
 class Author(models.Model):
     def __str__(self):
