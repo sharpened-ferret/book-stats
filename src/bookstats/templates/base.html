@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        {% load static %}
+        <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+        <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+        <title>{% block title %}{% endblock %} - BookStats</title>
+    </head>
+    <body>     
+        <div class="container">
+            {% block pageContent %}
+            {% endblock %}
+        </div>
+    </body>
+</html>

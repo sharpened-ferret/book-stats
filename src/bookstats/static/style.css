@@ -1,0 +1,65 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--backgroundcolor);
+    color: var(--linecolor);
+}
+
+.heading-text {
+    flex-basis: 100%;
+    text-align: center;
+}
+
+.container {
+    padding-top: 30vh;
+    max-width: 100%;
+    margin: auto;
+    display: flex;
+    align-content: center;
+    flex-flow: row wrap;
+    justify-content: center;
+}
+
+a {
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    flex-basis: 40vh;
+}
+
+.search-results {
+    justify-content: center;
+
+}
+
+.search-result {
+    max-width: 80%;
+    margin: auto;
+    flex-basis: 100%;
+}
+
+.search-result img {
+    max-width: 100%;
+    max-height: 50vh;
+}
+
+img {
+    max-width: inherit;
+    max-height: inherit;
+}
+
+.break {
+    flex-basis: 100%;
+    min-height: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        background-color: var(--backgroundcolor);
+        color: var(--linecolor);
+
+        --linecolor: white;
+        --backgroundcolor: #282c33;
+        --thirdcolor: #408ab4;
+        --fourthcolor: #65c6c4; 
+    }
+}
