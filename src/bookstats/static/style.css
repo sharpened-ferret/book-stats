@@ -4,13 +4,18 @@ body {
     color: var(--linecolor);
 }
 
+text {
+    fill: var(--linecolor);
+}
+
 .heading-text {
     flex-basis: 100%;
     text-align: center;
 }
 
 .container {
-    padding-top: 30vh;
+    padding-top: 10vh;
+    padding-bottom: 10vh;
     max-width: 100%;
     margin: auto;
     display: flex;
@@ -60,6 +65,6 @@ img {
         --linecolor: white;
         --backgroundcolor: #282c33;
         --thirdcolor: #408ab4;
-        --fourthcolor: #65c6c4; 
+        --fourthcolor: #65c6c4;
     }
 }

@@ -4,5 +4,6 @@ from . import views
 
 urlpatterns = [
     path("", views.index, name="index"),
-    path("api/gender", views.api_gender, name="API Gender")
+    path("api/gender", views.api_gender),
+    path("api/books/first_published", views.api_books_first_published)
 ]

@@ -1,3 +1,4 @@
+from django.core import serializers
 from django.shortcuts import render
 from django.db.models import Count, F
 from django.http import JsonResponse
@@ -8,10 +9,14 @@ def index(request):
     return render(request, 'index.html', {'books' : books})
 
 def api_gender(request):
-    query_set = Book.objects.values(gender_label=F("author__gender__label")) \
+    data = Book.objects.values(gender_label=F("author__gender__label")) \
         .annotate(count=Count('gender_label')) \
         .prefetch_related()
     return_data = {}
-    for g in query_set:
+    for g in data:
         return_data[g['gender_label']] = g['count']
     return JsonResponse(return_data, safe=False)
+
+def api_books_first_published(request):
+    data = Book.objects.values("id", "title", "first_published").order_by("first_published")
+    return JsonResponse(list(data), safe=False)
