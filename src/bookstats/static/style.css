@@ -37,6 +37,7 @@ a {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    text-align: center;
 }
 
 .search-result {
@@ -102,6 +103,18 @@ img {
 
         --linecolor: white;
         --backgroundcolor: #1e1e2e;
+        --thirdcolor: #408ab4;
+        --fourthcolor: #65c6c4;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        background-color: var(--backgroundcolor);
+        color: var(--linecolor);
+
+        --linecolor: #2D2F3F;
+        --backgroundcolor: #eff1f5;
         --thirdcolor: #408ab4;
         --fourthcolor: #65c6c4;
     }
