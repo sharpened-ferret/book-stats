@@ -20,3 +20,7 @@ def api_gender(request):
 def api_books_first_published(request):
     data = Book.objects.values("id", "title", "first_published").order_by("first_published")
     return JsonResponse(list(data), safe=False)
+
+def api_books_country(request):
+    data = Book.objects.values(country=F("author__country")).annotate(count=Count('country'))
+    return JsonResponse(list(data), safe=False)
