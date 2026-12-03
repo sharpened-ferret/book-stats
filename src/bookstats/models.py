@@ -36,4 +36,8 @@ class Book(models.Model):
     # The original publication year of the book
     first_published = models.IntegerField()
 
+    # Stores an ISBN for an edition of the book
+    # Stored to fetch additional metadata
+    isbn = models.TextField(blank=True, null=True)
+
     genre = models.ManyToManyField(Genre)
