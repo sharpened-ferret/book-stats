@@ -61,7 +61,7 @@ img {
     min-height: 10px;
 }
 
-#charts {
+.charts {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -75,7 +75,7 @@ img {
     margin: auto;
 }
 
-#gender_chart {
+#gender_chart, #genre_chart {
     margin: auto;
     text-align: center;
     display: flex;
@@ -83,8 +83,6 @@ img {
 }
 
 #book_map {
-    flex-basis: 100%;
-    max-width: 100%;
     text-align: center;
     display: flex;
     flex-direction: column;

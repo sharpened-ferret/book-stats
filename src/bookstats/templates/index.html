@@ -19,13 +19,18 @@
     </div>
     {% endfor %}
 </div>
-<div id="charts">
+<div class="charts">
     <div id="gender_chart"><p style="margin-top: -1rem;">Author Gender</p></div>
     <div id="date_chart"></div>
 </div>
-<div id="book_map"></div>
+<div class="charts">
+    <div id="book_map"></div>
+    <div id="genre_chart"><p style="margin-top: -1rem;">Top Genres</p></div>
+</div>
+
 
 <script src="static/gender_chart.js"></script>
 <script src="static/date_chart.js"></script>
 <script src="static/map.js"></script>
+<script src="static/genre_chart.js"></script>
 {% endblock %}

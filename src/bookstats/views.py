@@ -24,3 +24,7 @@ def api_books_first_published(request):
 def api_books_country(request):
     data = Book.objects.values(country=F("author__country")).annotate(count=Count('country'))
     return JsonResponse(list(data), safe=False)
+
+def api_books_genre(request):
+    data = Book.objects.values(name=F("genre__name")).annotate(count=Count('name')).order_by('-count').prefetch_related()
+    return JsonResponse(list(data), safe=False)
