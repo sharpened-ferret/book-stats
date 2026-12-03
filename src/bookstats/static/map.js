@@ -6,13 +6,14 @@ d3.json("/api/books/country").then(function (bookdata) {
 
   const svg = d3.select("#book_map")
     .append("svg")
-      .attr("width", width + margin.left + margin.right)
-      .attr("height", height + margin.top + margin.bottom - 100)
+    .attr("width", "auto")
+    .attr("height", "45vw")
+    .attr("viewBox", "0, 0, 900, 550")
 
   const projection = d3.geoMercator()
-    .scale(85)
-    .center([5, 20])
-    .translate([width / 2, height / 2]);
+    .scale(150)
+    .center([-20, 50])
+    .translate([700 / 2 + 25, 400 / 2]);
 
   // Data and color scale
   const data = new Map();
