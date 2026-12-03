@@ -1,5 +1,6 @@
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    /*font-family: Arial, Helvetica, sans-serif;*/
+    font-family: Georgia, 'Times New Roman', Times, serif;
     background-color: var(--backgroundcolor);
     color: var(--linecolor);
 }
@@ -33,13 +34,16 @@ a {
 
 .search-results {
     justify-content: center;
-
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
 }
 
 .search-result {
     max-width: 80%;
-    margin: auto;
-    flex-basis: 100%;
+    margin: 1rem;
+    flex-basis: 12rem;
+    padding: 0.5rem;
 }
 
 .search-result img {
@@ -57,13 +61,49 @@ img {
     min-height: 10px;
 }
 
+#charts {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: space-around;
+    width: 100%;
+}
+
+#date_chart {
+    max-width: 100%;
+    text-align: center;
+    margin: auto;
+}
+
+#gender_chart {
+    margin: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+#book_map {
+    flex-basis: 100%;
+    max-width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+#book_map svg {
+    margin-top: 2rem;
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         background-color: var(--backgroundcolor);
         color: var(--linecolor);
 
         --linecolor: white;
-        --backgroundcolor: #282c33;
+        --backgroundcolor: #1e1e2e;
         --thirdcolor: #408ab4;
         --fourthcolor: #65c6c4;
     }

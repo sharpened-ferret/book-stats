@@ -19,7 +19,7 @@ d3.json("/api/gender").then(function (data) {
     .append("g")
       .attr("transform", `translate(${width / 2}, ${height / 2})`);
 
-  const color = d3.scaleOrdinal().range(d3.schemeSet1);
+  const color = d3.scaleOrdinal().range(["#512C96", "#3C6F9C", "#874CCC"]);
 
   const pie = d3.pie()
     .value(function(d) {return d[1]})

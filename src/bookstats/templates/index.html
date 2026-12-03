@@ -9,18 +9,20 @@
     <div class="search-result">
         <a href="./book/{{book.id}}">
             <div class="clickable-area">
+                <img src="https://covers.openlibrary.org/b/ISBN/{{book.isbn}}-M.jpg" alt="Book Image">
                 <h2>{{book.title}}</h2>
                 {% for author in book.author.all %}
                 <p>{{author.name}}</p>
                 {% endfor %}
-                <img src="" alt="Book Image">
             </div>
         </a>
     </div>
     {% endfor %}
 </div>
-<div id="gender_chart"></div>
-<div id="date_chart"></div>
+<div id="charts">
+    <div id="gender_chart"><p style="margin-top: -1rem;">Author Gender</p></div>
+    <div id="date_chart"></div>
+</div>
 <div id="book_map"></div>
 
 <script src="static/gender_chart.js"></script>

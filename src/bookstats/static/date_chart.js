@@ -1,20 +1,22 @@
-// set the dimensions and margins of the graph
-const margin = {top: 10, right: 30, bottom: 40, left: 60},
-    width = 460 - margin.left - margin.right,
-    height = 450 - margin.top - margin.bottom;
 
-// append the svg object to the body of the page
-const svg = d3.select("#date_chart")
-  .append("svg")
-    .attr("width", width + margin.left + margin.right)
-    .attr("height", height + margin.top + margin.bottom)
-  .append("g")
-    .attr("transform",
-      `translate(${margin.left}, ${margin.top})`);
 
 d3.json("/api/books/first_published").then(function (data) {
   num_books = data.length
   oldest = data[0].first_published
+
+  // set the dimensions and margins of the graph
+  const margin = {top: 10, right: 30, bottom: 40, left: 60},
+      width = 550 - margin.left - margin.right,
+      height = 450 - margin.top - margin.bottom;
+
+  // append the svg object to the body of the page
+  const svg = d3.select("#date_chart")
+    .append("svg")
+      .attr("width", width + margin.left + margin.right)
+      .attr("height", height + margin.top + margin.bottom)
+    .append("g")
+      .attr("transform",
+        `translate(${margin.left}, ${margin.top})`);
 
   // Add X axis
   const x = d3.scalePoint()
@@ -53,7 +55,7 @@ d3.json("/api/books/first_published").then(function (data) {
   const mousemove = function(event, d) {
     tooltip
       .html(`${d.title}, first published: ${d.first_published}`)
-      .style("left", (event.x)/2 + "px") // It is important to put the +90: other wise the tooltip is exactly where the point is an it creates a weird effect
+      .style("left", (event.x)/2 + "px")
       .style("top", (event.y)/2 + "px")
   }
   const mouseleave = function(event,d) {
@@ -72,14 +74,14 @@ d3.json("/api/books/first_published").then(function (data) {
       .attr("cx", function (d) { return x(d.id); } )
       .attr("cy", function (d) { return y(new Date(d.first_published, 0, 0)); } )
       .attr("r", 7)
-      .style("fill", "#377eb8")
+      .style("fill", "#e7298a")
       .style("opacity", 0.8)
       .style("stroke", "white")
     .on("mouseover", mouseover )
     .on("mousemove", mousemove )
     .on("mouseleave", mouseleave)
 
-  // Add X axis label:
+  // X axis label:
   svg.append("text")
       .attr("text-anchor", "middle")
       .attr("x", width/2)
@@ -90,7 +92,7 @@ d3.json("/api/books/first_published").then(function (data) {
   svg.append("text")
       .attr("text-anchor", "middle")
       .attr("transform", "rotate(-90)")
-      .attr("y", -margin.left+20)
+      .attr("y", -margin.left + 20)
       .attr("x", -margin.top -170)
       .text("Publication Year")
 })

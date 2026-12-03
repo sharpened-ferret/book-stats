@@ -21,7 +21,7 @@ d3.json("/api/books/country").then(function (bookdata) {
   });
   const colorScale = d3.scaleThreshold()
     .domain([0, 1, 3, 5, 10])
-    .range(d3.schemePuRd[7]);
+    .range(d3.schemePuBu[7]);
 
   // Load geo data
   Promise.all([
