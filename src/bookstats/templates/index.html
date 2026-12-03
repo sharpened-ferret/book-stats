@@ -7,15 +7,13 @@
 <div class="search-results">
     {% for book in books %}
     <div class="search-result">
-        <a href="./book/{{book.id}}">
-            <div class="clickable-area">
-                <img src="https://covers.openlibrary.org/b/ISBN/{{book.isbn}}-M.jpg" alt="Book Image">
+            <div>
+                <img src="https://covers.openlibrary.org/b/ISBN/{{book.isbn}}-M.jpg" alt="Cover image of {{book.title}}">
                 <h2>{{book.title}}</h2>
                 {% for author in book.author.all %}
                 <p>{{author.name}}</p>
                 {% endfor %}
             </div>
-        </a>
     </div>
     {% endfor %}
 </div>
