@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-8c)*zq2qv2aw^nhq0tl6ro=8-rf4*8y#w)0#8fngz4a=_yee+e'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
@@ -117,6 +117,8 @@ USE_TZ = True
 
 STATIC_ROOT = "/APP/static/"
 STATIC_URL = 'static/'
+
+ADMIN_ENABLED = False
 
 
 # Email

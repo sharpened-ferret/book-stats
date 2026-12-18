@@ -16,8 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from .settings import ADMIN_ENABLED
 
 urlpatterns = [
     path('', include("bookstats.urls")),
-    path('admin/', admin.site.urls),
 ]
+
+if ADMIN_ENABLED:
+    urlpatterns += patterns('',
+        (r'^admin/(.*)', include(admin.site.urls)),
+    )
